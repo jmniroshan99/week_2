@@ -1,0 +1,21 @@
+{
+  "name": "hict32022-w2-node-api-assessment",
+  "version": "1.0.0",
+  "description": "Week 2 Node API Wireframe assessment for HICT 32022 Web App Development",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "api",
+    "hict32022"
+  ],
+  "author": "Student",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
