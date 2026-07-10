@@ -1,49 +1,72 @@
 const express = require("express");
-const mockData = require("./data"); // Importing our data file
 
 const app = express();
-const PORT = 3001;
+const PORT = 3000;
 
-// Middleware to read JSON request body
+// Middleware: parses incoming JSON request bodies
 app.use(express.json());
 
-// This is a GET route. When the browser visits "/", it sends a message.
-app.get("/", (request, response) => {
-  response.send("Hello! My Node.js server is running!");
-});
+// Temporary in-memory data
+let books = [
+  { id: 1, title: "Harry Potter" },
+  { id: 2, title: "Lord of the Rings" }
+];
 
-// This is an API route. It returns our mock data as JSON.
-app.get("/api/users", (request, response) => {
-  response.json(mockData);
-});
-
-// This is a POST route. It receives JSON data from the client.
-app.post("/api/users", (request, response) => {
-  const newUser = request.body;
-
-  if (!newUser.name || !newUser.role) {
-    return response.status(400).json({
-      success: false,
-      message: "Name and role are required."
-    });
-  }
-
-  const createdUser = {
-    id: mockData.length + 1,
-    name: newUser.name,
-    role: newUser.role
-  };
-
-  mockData.push(createdUser);
-
-  response.status(201).json({
-    success: true,
-    message: "User received successfully.",
-    user: createdUser
+// Home route
+app.get("/", (req, res) => {
+  res.json({
+    message: "HICT 32022 Week 3 Node API is running",
+    endpoints: {
+      getBooks: "GET /api/books",
+      addBook: "POST /api/books"
+    }
   });
 });
 
-// This tells the server to start listening on port 3000
+// GET: Read all books
+app.get("/api/books", (req, res) => {
+  res.status(200).json(books);
+});
+
+// POST: Add a new book
+app.post("/api/books", (req, res) => {
+  const { id, title } = req.body;
+
+  if (id === undefined || typeof title !== "string" || title.trim() === "") {
+    return res.status(400).json({
+      message: "Both id and a valid title are required."
+    });
+  }
+
+  const duplicateBook = books.find((book) => book.id === id);
+
+  if (duplicateBook) {
+    return res.status(409).json({
+      message: "A book with this id already exists."
+    });
+  }
+
+  const newBook = {
+    id,
+    title: title.trim()
+  };
+
+  books.push(newBook);
+
+  return res.status(201).json({
+    message: "Book added successfully!",
+    book: newBook
+  });
+});
+
+// Handle unknown routes
+app.use((req, res) => {
+  res.status(404).json({
+    message: "Route not found."
+  });
+});
+
+// Start server
 app.listen(PORT, () => {
-  console.log(`Server is listening on http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });

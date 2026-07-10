@@ -1,21 +1,24 @@
 {
-  "name": "hict32022-w2-node-api-assessment",
+  "name": "hict32022-week3-node-api",
   "version": "1.0.0",
-  "description": "Week 2 Node API Wireframe assessment for HICT 32022 Web App Development",
+  "description": "Week 3 Express GET and POST API lab for testing with Postman or Thunder Client",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node --watch server.js"
   },
   "keywords": [
-    "nodejs",
+    "node",
     "express",
     "api",
-    "hict32022"
+    "get",
+    "post",
+    "postman",
+    "thunder-client"
   ],
-  "author": "Student",
+  "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.3"
+    "express": "^5.1.0"
   }
 }

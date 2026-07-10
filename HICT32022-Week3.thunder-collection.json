@@ -1,0 +1,52 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "HICT 32022 Week 3 Books API",
+  "dateExported": "2026-07-10T00:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "get-books-request",
+      "colId": "hict32022-week3",
+      "containerId": "",
+      "name": "Get All Books",
+      "url": "http://localhost:3000/api/books",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-07-10T00:00:00.000Z",
+      "modified": "2026-07-10T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "post-book-request",
+      "colId": "hict32022-week3",
+      "containerId": "",
+      "name": "Add New Book",
+      "url": "http://localhost:3000/api/books",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-07-10T00:00:00.000Z",
+      "modified": "2026-07-10T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id\": 3,\n  \"title\": \"The Hobbit\"\n}",
+        "form": []
+      },
+      "tests": []
+    }
+  ],
+  "settings": {
+    "options": {
+      "baseUrl": ""
+    }
+  }
+}
